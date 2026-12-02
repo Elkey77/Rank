@@ -7190,6 +7190,15 @@
           remark,
           deadline
         };
+        if (remark.toLowerCase() === 'pudo') {
+          s.pudoTotal++;
+          s.pudoRecords.push(pendItem);
+          if (deadline && deadline <= sysToday) {
+            s.pudoOverTotal++;
+            s.pudoOverRecords.push(pendItem);
+          }
+          continue;
+        }
         s.pending.push(pendItem);
         s.typeCountsMain.set(type, (s.typeCountsMain.get(type) || 0) + 1);
         if (!s.typeRecordsMain.has(type)) s.typeRecordsMain.set(type, []);
@@ -7231,14 +7240,6 @@
             }
           }
         }
-        if (remark.toLowerCase() === 'pudo') {
-          s.pudoTotal++;
-          s.pudoRecords.push(pendItem);
-          if (deadline && deadline <= sysToday) {
-            s.pudoOverTotal++;
-            s.pudoOverRecords.push(pendItem);
-          }
-        }
       }
       if (pendPrev) for (const rec of pendPrev.records) {
         const ascandate = drDate(rec.scandate);
@@ -7256,6 +7257,13 @@
         const drvDisp = drValidDrv(rawDrv) ? rawDrv : '(blank)';
         const code = (pc && th) ? (pc + '/' + th) : (pc || th || '');
 
+        if (remark.toLowerCase() === 'pudo') {
+          s.prevPudoTotal++;
+          if (deadline && deadline <= sysToday) {
+            s.prevPudoOverTotal++;
+          }
+          continue;
+        }
         s.pendingPrev.push({
           waybill: drTxt(rec.waybill),
           date: ascandate,
@@ -7294,12 +7302,6 @@
             const dk = drKey(rawDrv);
             s.prevReturn1AllDrivers.set(dk, (s.prevReturn1AllDrivers.get(dk) || 0) + 1);
             if (!s.driverDisplayNames.has(dk)) s.driverDisplayNames.set(dk, rawDrv);
-          }
-        }
-        if (remark.toLowerCase() === 'pudo') {
-          s.prevPudoTotal++;
-          if (deadline && deadline <= sysToday) {
-            s.prevPudoOverTotal++;
           }
         }
         if (drValidDrv(rawDrv)) {
